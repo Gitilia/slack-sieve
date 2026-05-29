@@ -1,0 +1,52 @@
+{
+  "tier_a": [
+    "jewbottest",
+    "help",
+    "baby",
+    "meetings",
+    "garden",
+    "recipes",
+    "integromat",
+    "clickup",
+    "grants",
+    "general",
+    "after-school-activities",
+    "cleaner",
+    "medical",
+    "purchase",
+    "temp"
+  ],
+  "tier_b": [
+    "viewings",
+    "moishe",
+    "520steeles",
+    "29wilson",
+    "york",
+    "jam"
+  ],
+  "other": [
+    "FC:F08SHU1FYVC:Reading List"
+  ],
+  "review_priority": [
+    "284richmond",
+    "45ritson",
+    "122harmony",
+    "153niagara",
+    "6keefer",
+    "banking",
+    "realestate",
+    "airbnb",
+    "izik",
+    "zoey",
+    "levkin"
+  ],
+  "review_later": [
+    "random",
+    "professional",
+    "parenting",
+    "adhd",
+    "baking-biz",
+    "standup",
+    "zane"
+  ]
+}
