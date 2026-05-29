@@ -69,6 +69,10 @@ Docs: [Migrate from Slack](https://docs.mattermost.com/administration-guide/onbo
 - Python 3.10+ (stdlib only for server)
 - Official Slack export folder or enriched copy with `channels.json`, `users.json`, channel dirs
 
+## Handoff
+
+Ongoing Levkin migration status, review order, and TODOs: **[docs/HANDOFF.md](docs/HANDOFF.md)**
+
 ## Remote
 
 ```text
