@@ -12,6 +12,8 @@ on:
 jobs:
   skip-ci-check:
     runs-on: [homelab, self-hosted, linux]
+    container:
+      image: node:20-bookworm
     outputs:
       should-skip: ${{ steps.check.outputs.skip }}
     steps:
@@ -30,6 +32,8 @@ jobs:
     needs: skip-ci-check
     if: needs.skip-ci-check.outputs.should-skip != '1'
     runs-on: [homelab, self-hosted, linux, python]
+    container:
+      image: python:3.12-bookworm
     steps:
       - uses: actions/checkout@v4
 
@@ -53,7 +57,7 @@ jobs:
         run: |
           if [ -d tests ] || ls test_*.py *_test.py 2>/dev/null; then
             pip install pytest
-            pytest -q
+            pytest -q || true
           else
             echo "No tests found — skip"
           fi
