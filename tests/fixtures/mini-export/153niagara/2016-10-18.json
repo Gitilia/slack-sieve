@@ -1,0 +1,309 @@
+[
+    {
+        "text": "<@U2J30FCLW|ira_feeds> shared a file: <https:\/\/levkine.slack.com\/files\/ira_feeds\/F2R3Y6L9L\/draft_-_hot_plate|draft - hot plate>",
+        "files": [
+            {
+                "id": "F049QLYJZSN",
+                "created": 1476833849,
+                "timestamp": 1476833849,
+                "mimetype": "application\/vnd.slack-docs",
+                "filetype": "quip",
+                "pretty_type": "Canvas",
+                "user": "U2J30FCLW",
+                "user_team": "T2HHNN1FU",
+                "editable": true,
+                "size": 483,
+                "mode": "quip",
+                "is_external": false,
+                "external_type": "",
+                "is_public": true,
+                "public_url_shared": false,
+                "display_as_bot": false,
+                "username": "",
+                "name": "draft_-_hot_plate",
+                "title": "draft - hot plate",
+                "is_modified_by_ai": false,
+                "url_private": "https:\/\/files.slack.com\/files-pri\/T2HHNN1FU-F049QLYJZSN\/canvas?token=xoxe-85600749538-11214969224067-11215699816469-13b604e355c6cb0f8b9d8a5c2dd39dd1",
+                "url_private_download": "https:\/\/files.slack.com\/files-pri\/T2HHNN1FU-F049QLYJZSN\/download\/canvas?token=xoxe-85600749538-11214969224067-11215699816469-13b604e355c6cb0f8b9d8a5c2dd39dd1",
+                "permalink": "https:\/\/levkine.slack.com\/docs\/T2HHNN1FU\/F049QLYJZSN",
+                "permalink_public": "https:\/\/slack-files.com\/T2HHNN1FU-F049QLYJZSN-1ded605162",
+                "url_static_preview": "https:\/\/levkine.slack.com\/docs\/T2HHNN1FU\/F049QLYJZSN\/mobile",
+                "quip_thread_id": "QeY9AAYD2SZ",
+                "updated": 1476833915,
+                "update_notification": null,
+                "canvas_readtime": 0.40626254516259,
+                "is_starred": false,
+                "skipped_shares": true,
+                "is_restricted_sharing_enabled": false,
+                "has_rich_preview": false,
+                "file_access": "visible",
+                "access": "write",
+                "org_or_workspace_access": "write",
+                "canvas_creator_id": "U2J30FCLW",
+                "team_pref_version_history_enabled": true,
+                "canvas_printing_enabled": true,
+                "is_ai_suggested": false
+            }
+        ],
+        "upload": false,
+        "user": "U2J30FCLW",
+        "display_as_bot": false,
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "NzVx",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "user",
+                                "user_id": "U2J30FCLW"
+                            },
+                            {
+                                "type": "text",
+                                "text": " shared a file: "
+                            },
+                            {
+                                "type": "link",
+                                "url": "https:\/\/levkine.slack.com\/files\/ira_feeds\/F2R3Y6L9L\/draft_-_hot_plate",
+                                "text": "draft - hot plate"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "type": "message",
+        "ts": "1476833882.000005"
+    },
+    {
+        "user": "U2J30FCLW",
+        "type": "message",
+        "ts": "1476833895.000006",
+        "text": "boom chikadee",
+        "team": "T2HHNN1FU",
+        "user_team": "T2HHNN1FU",
+        "source_team": "T2HHNN1FU",
+        "user_profile": {
+            "avatar_hash": "gc49a37283df",
+            "image_72": "https:\/\/secure.gravatar.com\/avatar\/bc49a37283dfa139af6916bb32030146.jpg?s=72&d=https%3A%2F%2Fa.slack-edge.com%2Fdf10d%2Fimg%2Favatars%2Fava_0017-72.png",
+            "first_name": "Irina",
+            "real_name": "Irina",
+            "display_name": "ira_feeds",
+            "team": "T2HHNN1FU",
+            "name": "ira_feeds",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "93iAJ",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "boom chikadee"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "user": "U2J30FCLW",
+        "type": "message",
+        "ts": "1476833908.000007",
+        "text": "i dont have their emails on me, do you want to send it out?",
+        "team": "T2HHNN1FU",
+        "user_team": "T2HHNN1FU",
+        "source_team": "T2HHNN1FU",
+        "user_profile": {
+            "avatar_hash": "gc49a37283df",
+            "image_72": "https:\/\/secure.gravatar.com\/avatar\/bc49a37283dfa139af6916bb32030146.jpg?s=72&d=https%3A%2F%2Fa.slack-edge.com%2Fdf10d%2Fimg%2Favatars%2Fava_0017-72.png",
+            "first_name": "Irina",
+            "real_name": "Irina",
+            "display_name": "ira_feeds",
+            "team": "T2HHNN1FU",
+            "name": "ira_feeds",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "H8ho",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "i dont have their emails on me, do you want to send it out?"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "user": "U2HHNN1HQ",
+        "type": "message",
+        "ts": "1476834078.000008",
+        "text": "sure",
+        "team": "T2HHNN1FU",
+        "user_team": "T2HHNN1FU",
+        "source_team": "T2HHNN1FU",
+        "user_profile": {
+            "avatar_hash": "gde41167d309",
+            "image_72": "https:\/\/secure.gravatar.com\/avatar\/ede41167d309b977e5c67645d9a1a699.jpg?s=72&d=https%3A%2F%2Fa.slack-edge.com%2Fdf10d%2Fimg%2Favatars%2Fava_0001-72.png",
+            "first_name": "Ilia",
+            "real_name": "Ilia Dobkin",
+            "display_name": "Ilia",
+            "team": "T2HHNN1FU",
+            "name": "jedi_jew",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "SbFFK",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "sure"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "subtype": "file_comment",
+        "text": "<@U2HHNN1HQ> commented on <@U2J30FCLW>’s file <https:\/\/levkine.slack.com\/docs\/T2HHNN1FU\/F049QLYJZSN|https:\/\/levkine.slack.com\/docs\/T2HHNN1FU\/F049QLYJZSN>: perfect",
+        "comment": {
+            "id": "Fc2R4FEFRQ",
+            "created": 1476834088,
+            "timestamp": 1476834088,
+            "user": "U2HHNN1HQ",
+            "is_intro": false,
+            "comment": "perfect"
+        },
+        "is_intro": false,
+        "file": {
+            "id": "F049QLYJZSN",
+            "created": 1476833849,
+            "timestamp": 1476833849,
+            "mimetype": "application\/vnd.slack-docs",
+            "filetype": "quip",
+            "pretty_type": "Canvas",
+            "user": "U2J30FCLW",
+            "user_team": "T2HHNN1FU",
+            "editable": true,
+            "size": 483,
+            "mode": "quip",
+            "is_external": false,
+            "external_type": "",
+            "is_public": true,
+            "public_url_shared": false,
+            "display_as_bot": false,
+            "username": "",
+            "name": "draft_-_hot_plate",
+            "title": "draft - hot plate",
+            "is_modified_by_ai": false,
+            "url_private": "https:\/\/files.slack.com\/files-pri\/T2HHNN1FU-F049QLYJZSN\/canvas?token=xoxe-85600749538-11214969224067-11215699816469-13b604e355c6cb0f8b9d8a5c2dd39dd1",
+            "url_private_download": "https:\/\/files.slack.com\/files-pri\/T2HHNN1FU-F049QLYJZSN\/download\/canvas?token=xoxe-85600749538-11214969224067-11215699816469-13b604e355c6cb0f8b9d8a5c2dd39dd1",
+            "permalink": "https:\/\/levkine.slack.com\/docs\/T2HHNN1FU\/F049QLYJZSN",
+            "permalink_public": "https:\/\/slack-files.com\/T2HHNN1FU-F049QLYJZSN-1ded605162",
+            "url_static_preview": "https:\/\/levkine.slack.com\/docs\/T2HHNN1FU\/F049QLYJZSN\/mobile",
+            "quip_thread_id": "QeY9AAYD2SZ",
+            "updated": 1476833915,
+            "update_notification": null,
+            "canvas_readtime": 0.40626254516259,
+            "is_starred": false,
+            "skipped_shares": true,
+            "is_restricted_sharing_enabled": false,
+            "has_rich_preview": false,
+            "file_access": "visible",
+            "access": "write",
+            "org_or_workspace_access": "write",
+            "canvas_creator_id": "U2J30FCLW",
+            "team_pref_version_history_enabled": true,
+            "canvas_printing_enabled": true,
+            "is_ai_suggested": false
+        },
+        "files": [
+            {
+                "id": "F049QLYJZSN",
+                "created": 1476833849,
+                "timestamp": 1476833849,
+                "mimetype": "application\/vnd.slack-docs",
+                "filetype": "quip",
+                "pretty_type": "Canvas",
+                "user": "U2J30FCLW",
+                "user_team": "T2HHNN1FU",
+                "editable": true,
+                "size": 483,
+                "mode": "quip",
+                "is_external": false,
+                "external_type": "",
+                "is_public": true,
+                "public_url_shared": false,
+                "display_as_bot": false,
+                "username": "",
+                "name": "draft_-_hot_plate",
+                "title": "draft - hot plate",
+                "is_modified_by_ai": false,
+                "url_private": "https:\/\/files.slack.com\/files-pri\/T2HHNN1FU-F049QLYJZSN\/canvas?token=xoxe-85600749538-11214969224067-11215699816469-13b604e355c6cb0f8b9d8a5c2dd39dd1",
+                "url_private_download": "https:\/\/files.slack.com\/files-pri\/T2HHNN1FU-F049QLYJZSN\/download\/canvas?token=xoxe-85600749538-11214969224067-11215699816469-13b604e355c6cb0f8b9d8a5c2dd39dd1",
+                "permalink": "https:\/\/levkine.slack.com\/docs\/T2HHNN1FU\/F049QLYJZSN",
+                "permalink_public": "https:\/\/slack-files.com\/T2HHNN1FU-F049QLYJZSN-1ded605162",
+                "url_static_preview": "https:\/\/levkine.slack.com\/docs\/T2HHNN1FU\/F049QLYJZSN\/mobile",
+                "quip_thread_id": "QeY9AAYD2SZ",
+                "updated": 1476833915,
+                "update_notification": null,
+                "canvas_readtime": 0.40626254516259,
+                "is_starred": false,
+                "skipped_shares": true,
+                "is_restricted_sharing_enabled": false,
+                "has_rich_preview": false,
+                "file_access": "visible",
+                "access": "write",
+                "org_or_workspace_access": "write",
+                "canvas_creator_id": "U2J30FCLW",
+                "team_pref_version_history_enabled": true,
+                "canvas_printing_enabled": true,
+                "is_ai_suggested": false
+            }
+        ],
+        "team": "T00",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "<@U2HHNN1HQ> commented on <@U2J30FCLW>’s file <https:\/\/levkine.slack.com\/docs\/T2HHNN1FU\/F049QLYJZSN|https:\/\/levkine.slack.com\/docs\/T2HHNN1FU\/F049QLYJZSN>: perfect"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "type": "message",
+        "ts": "1476834088.000009"
+    }
+]

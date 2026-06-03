@@ -1,7 +1,14 @@
 manifest.json
+prepared-export/
+node_modules/
+test-results/
+playwright-report/
+playwright/.cache/
 .index-cache.json
 __pycache__/
 *.pyc
 .DS_Store
 .venv/
 venv/
+.coverage
+.pytest_cache/

@@ -1,0 +1,42 @@
+[
+    {
+        "user": "U2J30FCLW",
+        "type": "message",
+        "ts": "1590795033.000100",
+        "client_msg_id": "c1405527-49a1-49f6-9a14-5e7797adee00",
+        "text": "Ellie\nErin\nEsther\nMara\nShai\nSara\nZoey\nLuct\nSadie",
+        "team": "T2HHNN1FU",
+        "user_team": "T2HHNN1FU",
+        "source_team": "T2HHNN1FU",
+        "user_profile": {
+            "avatar_hash": "gc49a37283df",
+            "image_72": "https:\/\/secure.gravatar.com\/avatar\/bc49a37283dfa139af6916bb32030146.jpg?s=72&d=https%3A%2F%2Fa.slack-edge.com%2Fdf10d%2Fimg%2Favatars%2Fava_0017-72.png",
+            "first_name": "Irina",
+            "real_name": "Irina",
+            "display_name": "ira_feeds",
+            "team": "T2HHNN1FU",
+            "name": "ira_feeds",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1587651542.000200",
+        "parent_user_id": "U2HHNN1HQ",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "dYo",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Ellie\nErin\nEsther\nMara\nShai\nSara\nZoey\nLuct\nSadie"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    }
+]

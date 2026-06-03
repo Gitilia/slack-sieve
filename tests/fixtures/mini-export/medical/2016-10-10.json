@@ -1,0 +1,261 @@
+[
+    {
+        "user": "U2J30FCLW",
+        "type": "message",
+        "ts": "1476122672.000002",
+        "text": "subclinical hypothyroidism d\/t autoimmunity = hashimoto's thyroiditis.",
+        "team": "T2HHNN1FU",
+        "user_team": "T2HHNN1FU",
+        "source_team": "T2HHNN1FU",
+        "user_profile": {
+            "avatar_hash": "gc49a37283df",
+            "image_72": "https:\/\/secure.gravatar.com\/avatar\/bc49a37283dfa139af6916bb32030146.jpg?s=72&d=https%3A%2F%2Fa.slack-edge.com%2Fdf10d%2Fimg%2Favatars%2Fava_0017-72.png",
+            "first_name": "Irina",
+            "real_name": "Irina",
+            "display_name": "ira_feeds",
+            "team": "T2HHNN1FU",
+            "name": "ira_feeds",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "xcov",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "subclinical hypothyroidism d\/t autoimmunity = hashimoto's thyroiditis."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "user": "U2J30FCLW",
+        "type": "message",
+        "ts": "1476122755.000003",
+        "text": "alterations in thyroid functioning, in this case hypothyroidism manifest as reduced appetite, low energy, chronic infections (hello - persistent GI infections), weight loss, skin issues, CONSTIPATION, and literally all of my other symptoms",
+        "team": "T2HHNN1FU",
+        "user_team": "T2HHNN1FU",
+        "source_team": "T2HHNN1FU",
+        "user_profile": {
+            "avatar_hash": "gc49a37283df",
+            "image_72": "https:\/\/secure.gravatar.com\/avatar\/bc49a37283dfa139af6916bb32030146.jpg?s=72&d=https%3A%2F%2Fa.slack-edge.com%2Fdf10d%2Fimg%2Favatars%2Fava_0017-72.png",
+            "first_name": "Irina",
+            "real_name": "Irina",
+            "display_name": "ira_feeds",
+            "team": "T2HHNN1FU",
+            "name": "ira_feeds",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "ME3ih",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "alterations in thyroid functioning, in this case hypothyroidism manifest as reduced appetite, low energy, chronic infections (hello - persistent GI infections), weight loss, skin issues, CONSTIPATION, and literally all of my other symptoms"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "user": "U2HHNN1HQ",
+        "type": "message",
+        "ts": "1476122785.000004",
+        "text": "So how do we fix it?",
+        "team": "T2HHNN1FU",
+        "user_team": "T2HHNN1FU",
+        "source_team": "T2HHNN1FU",
+        "user_profile": {
+            "avatar_hash": "gde41167d309",
+            "image_72": "https:\/\/secure.gravatar.com\/avatar\/ede41167d309b977e5c67645d9a1a699.jpg?s=72&d=https%3A%2F%2Fa.slack-edge.com%2Fdf10d%2Fimg%2Favatars%2Fava_0001-72.png",
+            "first_name": "Ilia",
+            "real_name": "Ilia Dobkin",
+            "display_name": "Ilia",
+            "team": "T2HHNN1FU",
+            "name": "jedi_jew",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "Ojdhx",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "So how do we fix it?"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "user": "U2J30FCLW",
+        "type": "message",
+        "ts": "1476122816.000005",
+        "text": "its a chicken and egg thing - dont know if the hashimoto's or the GI issues came first so need to fix both at same time",
+        "team": "T2HHNN1FU",
+        "user_team": "T2HHNN1FU",
+        "source_team": "T2HHNN1FU",
+        "user_profile": {
+            "avatar_hash": "gc49a37283df",
+            "image_72": "https:\/\/secure.gravatar.com\/avatar\/bc49a37283dfa139af6916bb32030146.jpg?s=72&d=https%3A%2F%2Fa.slack-edge.com%2Fdf10d%2Fimg%2Favatars%2Fava_0017-72.png",
+            "first_name": "Irina",
+            "real_name": "Irina",
+            "display_name": "ira_feeds",
+            "team": "T2HHNN1FU",
+            "name": "ira_feeds",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "9+Oie",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "its a chicken and egg thing - dont know if the hashimoto's or the GI issues came first so need to fix both at same time"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "user": "U2J30FCLW",
+        "type": "message",
+        "ts": "1476122850.000006",
+        "text": "synthetic thyroid (already on it) and fixing leaky gut (may need to do new food sensitivity testing)",
+        "team": "T2HHNN1FU",
+        "user_team": "T2HHNN1FU",
+        "source_team": "T2HHNN1FU",
+        "user_profile": {
+            "avatar_hash": "gc49a37283df",
+            "image_72": "https:\/\/secure.gravatar.com\/avatar\/bc49a37283dfa139af6916bb32030146.jpg?s=72&d=https%3A%2F%2Fa.slack-edge.com%2Fdf10d%2Fimg%2Favatars%2Fava_0017-72.png",
+            "first_name": "Irina",
+            "real_name": "Irina",
+            "display_name": "ira_feeds",
+            "team": "T2HHNN1FU",
+            "name": "ira_feeds",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "OlG",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "synthetic thyroid (already on it) and fixing leaky gut (may need to do new food sensitivity testing)"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "user": "U2J30FCLW",
+        "type": "message",
+        "ts": "1476122864.000007",
+        "text": "the synthroid may be too low a dose",
+        "team": "T2HHNN1FU",
+        "user_team": "T2HHNN1FU",
+        "source_team": "T2HHNN1FU",
+        "user_profile": {
+            "avatar_hash": "gc49a37283df",
+            "image_72": "https:\/\/secure.gravatar.com\/avatar\/bc49a37283dfa139af6916bb32030146.jpg?s=72&d=https%3A%2F%2Fa.slack-edge.com%2Fdf10d%2Fimg%2Favatars%2Fava_0017-72.png",
+            "first_name": "Irina",
+            "real_name": "Irina",
+            "display_name": "ira_feeds",
+            "team": "T2HHNN1FU",
+            "name": "ira_feeds",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "+6S",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "the synthroid may be too low a dose"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "user": "U2J30FCLW",
+        "type": "message",
+        "ts": "1476122903.000008",
+        "text": "but we'll see",
+        "team": "T2HHNN1FU",
+        "user_team": "T2HHNN1FU",
+        "source_team": "T2HHNN1FU",
+        "user_profile": {
+            "avatar_hash": "gc49a37283df",
+            "image_72": "https:\/\/secure.gravatar.com\/avatar\/bc49a37283dfa139af6916bb32030146.jpg?s=72&d=https%3A%2F%2Fa.slack-edge.com%2Fdf10d%2Fimg%2Favatars%2Fava_0017-72.png",
+            "first_name": "Irina",
+            "real_name": "Irina",
+            "display_name": "ira_feeds",
+            "team": "T2HHNN1FU",
+            "name": "ira_feeds",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "oZKHf",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "but we'll see"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    }
+]

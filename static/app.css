@@ -12,10 +12,64 @@
   --skip-bg: rgba(224, 108, 117, 0.12);
   --undecided: #f0b429;
   --highlight: rgba(91, 141, 239, 0.35);
+  --scrollbar-track: #1a2030;
+  --scrollbar-thumb: #5a6a88;
+  --scrollbar-thumb-hover: #7a8aab;
   font-family: "SF Pro Text", "Segoe UI", system-ui, sans-serif;
 }
 
 * { box-sizing: border-box; }
+
+/* Scrollbars — visible on dark panels (Firefox + WebKit) */
+.list,
+.messages,
+.search-results,
+.preview-doc-scroll,
+.panel.right,
+.messages-wrap {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+.list::-webkit-scrollbar,
+.messages::-webkit-scrollbar,
+.search-results::-webkit-scrollbar,
+.preview-doc-scroll::-webkit-scrollbar,
+.panel.right::-webkit-scrollbar,
+.messages-wrap::-webkit-scrollbar {
+  width: 11px;
+  height: 11px;
+}
+
+.list::-webkit-scrollbar-track,
+.messages::-webkit-scrollbar-track,
+.search-results::-webkit-scrollbar-track,
+.preview-doc-scroll::-webkit-scrollbar-track,
+.panel.right::-webkit-scrollbar-track,
+.messages-wrap::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+  border-radius: 6px;
+}
+
+.list::-webkit-scrollbar-thumb,
+.messages::-webkit-scrollbar-thumb,
+.search-results::-webkit-scrollbar-thumb,
+.preview-doc-scroll::-webkit-scrollbar-thumb,
+.panel.right::-webkit-scrollbar-thumb,
+.messages-wrap::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 6px;
+  border: 2px solid var(--scrollbar-track);
+}
+
+.list::-webkit-scrollbar-thumb:hover,
+.messages::-webkit-scrollbar-thumb:hover,
+.search-results::-webkit-scrollbar-thumb:hover,
+.preview-doc-scroll::-webkit-scrollbar-thumb:hover,
+.panel.right::-webkit-scrollbar-thumb:hover,
+.messages-wrap::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
 
 body {
   margin: 0;
@@ -62,14 +116,59 @@ header.topbar {
   max-width: 480px;
 }
 
-.global-search-wrap input {
-  width: 100%;
+.global-search-row {
+  display: flex;
+  gap: 0.35rem;
+  align-items: center;
+}
+
+.global-search-row select {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  padding: 0.4rem 0.35rem;
+  font-size: 0.78rem;
+  max-width: 5.5rem;
+}
+
+.global-search-row input {
+  flex: 1;
+  min-width: 0;
   background: var(--bg);
   border: 1px solid var(--border);
   border-radius: 8px;
   color: var(--text);
   padding: 0.45rem 0.65rem;
   font-size: 0.9rem;
+}
+
+.message-filters select {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text);
+  padding: 0.3rem 0.4rem;
+  font-size: 0.78rem;
+}
+
+.btn-mini {
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text);
+  font-size: 0.72rem;
+  padding: 0.28rem 0.45rem;
+  cursor: pointer;
+}
+
+.btn-mini:hover {
+  border-color: var(--accent);
+}
+
+.btn-mini.active {
+  border-color: var(--import);
+  background: var(--import-bg);
 }
 
 .search-results {

@@ -1,0 +1,16 @@
+[run]
+source =
+    slack_export
+    server
+omit =
+    tests/*
+    scripts/*
+
+[report]
+exclude_lines =
+    pragma: no cover
+    if __name__ == .__main__.:
+    raise SystemExit
+    def main
+show_missing = True
+fail_under = 85

@@ -1,0 +1,167 @@
+{
+  "version": 1,
+  "export_path": "/Users/macilia/Documents/code/slack-sieve/tests/fixtures/mini-export",
+  "updated_at": "2026-06-03T16:36:33.190656+00:00",
+  "global_notes": "pytest was here",
+  "channels": {
+    "medical": {
+      "import": true,
+      "status": "partial",
+      "reviewed": true,
+      "import_mode": "pick",
+      "notes": "",
+      "mattermost_channel": "",
+      "mattermost_team": "",
+      "messages": {
+        "medical:test:1": {
+          "action": "import",
+          "checked": true,
+          "files": {},
+          "notes": "",
+          "merge_target": ""
+        }
+      }
+    },
+    "29wilson": {
+      "import": false,
+      "status": "skip",
+      "reviewed": true,
+      "import_mode": "all",
+      "notes": "Returned — not importing",
+      "mattermost_channel": "",
+      "mattermost_team": "",
+      "messages": {}
+    },
+    "zoey": {
+      "import": true,
+      "status": "partial",
+      "reviewed": true,
+      "import_mode": "pick",
+      "notes": "",
+      "mattermost_channel": "",
+      "mattermost_team": "",
+      "messages": {
+        "zoey:test:2": {
+          "action": "import",
+          "checked": true,
+          "files": {},
+          "notes": "",
+          "merge_target": ""
+        }
+      }
+    },
+    "153niagara": {
+      "import": false,
+      "status": "undecided",
+      "reviewed": false,
+      "import_mode": "all",
+      "notes": "",
+      "mattermost_channel": "",
+      "mattermost_team": "",
+      "messages": {
+        "153niagara:1476210563.000002": {
+          "action": "inherit",
+          "merge_target": "",
+          "notes": "",
+          "files": {}
+        },
+        "153niagara:1476210563.000003": {
+          "action": "inherit",
+          "merge_target": "",
+          "notes": "",
+          "files": {}
+        },
+        "153niagara:1476833882.000005": {
+          "action": "inherit",
+          "merge_target": "",
+          "notes": "",
+          "files": {}
+        },
+        "153niagara:1476833895.000006": {
+          "action": "inherit",
+          "merge_target": "",
+          "notes": "",
+          "files": {}
+        },
+        "153niagara:1476833908.000007": {
+          "action": "inherit",
+          "merge_target": "",
+          "notes": "",
+          "files": {}
+        },
+        "153niagara:1476834078.000008": {
+          "action": "inherit",
+          "merge_target": "",
+          "notes": "",
+          "files": {}
+        },
+        "153niagara:1476834088.000009": {
+          "action": "inherit",
+          "merge_target": "",
+          "notes": "",
+          "files": {}
+        },
+        "153niagara:1477341477.000002": {
+          "action": "inherit",
+          "merge_target": "",
+          "notes": "",
+          "files": {}
+        },
+        "153niagara:1477341924.000003": {
+          "action": "inherit",
+          "merge_target": "",
+          "notes": "",
+          "files": {}
+        },
+        "153niagara:1477342010.000004": {
+          "action": "inherit",
+          "merge_target": "",
+          "notes": "",
+          "files": {}
+        },
+        "153niagara:1477342047.000005": {
+          "action": "inherit",
+          "merge_target": "",
+          "notes": "",
+          "files": {}
+        },
+        "153niagara:1477342051.000006": {
+          "action": "inherit",
+          "merge_target": "",
+          "notes": "",
+          "files": {}
+        },
+        "153niagara:1477342059.000007": {
+          "action": "inherit",
+          "merge_target": "",
+          "notes": "",
+          "files": {}
+        },
+        "153niagara:1477342065.000008": {
+          "action": "inherit",
+          "merge_target": "",
+          "notes": "",
+          "files": {}
+        },
+        "153niagara:1477342068.000009": {
+          "action": "inherit",
+          "merge_target": "",
+          "notes": "",
+          "files": {}
+        }
+      }
+    }
+  },
+  "users": {
+    "UTEST": {
+      "import": true,
+      "notes": "mapped",
+      "mattermost_username": "ilia"
+    },
+    "U2HHNN1HQ": {
+      "import": true,
+      "notes": "mapped",
+      "mattermost_username": "testuser"
+    }
+  }
+}

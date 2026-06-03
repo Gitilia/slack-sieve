@@ -1,0 +1,241 @@
+[
+    {
+        "user": "U2J30FCLW",
+        "type": "message",
+        "ts": "1477621049.000002",
+        "text": "<https:\/\/www.tweed.com\/collections\/available\/products\/ocean-view-leafs-by-snoop>",
+        "team": "T2HHNN1FU",
+        "user_team": "T2HHNN1FU",
+        "source_team": "T2HHNN1FU",
+        "user_profile": {
+            "avatar_hash": "gc49a37283df",
+            "image_72": "https:\/\/secure.gravatar.com\/avatar\/bc49a37283dfa139af6916bb32030146.jpg?s=72&d=https%3A%2F%2Fa.slack-edge.com%2Fdf10d%2Fimg%2Favatars%2Fava_0017-72.png",
+            "first_name": "Irina",
+            "real_name": "Irina",
+            "display_name": "ira_feeds",
+            "team": "T2HHNN1FU",
+            "name": "ira_feeds",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "attachments": [
+            {
+                "service_name": "Tweed",
+                "title": "OCEAN VIEW (Leafs by Snoop)",
+                "title_link": "https:\/\/www.tweed.com\/collections\/available\/products\/ocean-view-leafs-by-snoop",
+                "text": "THC: 15.7\/ CBD: &lt;0.05 ↓Also of Note THC and CBD amounts listed for this strain have been tested by Tweed. This product has not been cold-pasteurized. To lear",
+                "fallback": "Tweed: OCEAN VIEW (Leafs by Snoop)",
+                "thumb_url": "http:\/\/cdn.shopify.com\/s\/files\/1\/0266\/0901\/products\/Untitled-4_grande.png?v=1477513626",
+                "thumb_width": 41,
+                "thumb_height": 40,
+                "fields": [
+                    {
+                        "title": "Price",
+                        "value": "From $9.60 CAD",
+                        "short": true
+                    },
+                    {
+                        "title": "Brand",
+                        "value": "Leafs by Snoop",
+                        "short": true
+                    }
+                ],
+                "from_url": "https:\/\/www.tweed.com\/collections\/available\/products\/ocean-view-leafs-by-snoop",
+                "service_icon": "http:\/\/cdn.shopify.com\/s\/files\/1\/0266\/0901\/t\/16\/assets\/favicon.png?17894041713191168692",
+                "id": 1
+            }
+        ],
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "KpkG",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "link",
+                                "url": "https:\/\/www.tweed.com\/collections\/available\/products\/ocean-view-leafs-by-snoop"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "user": "U2HHNN1HQ",
+        "type": "message",
+        "ts": "1477621066.000004",
+        "text": "nice",
+        "team": "T2HHNN1FU",
+        "user_team": "T2HHNN1FU",
+        "source_team": "T2HHNN1FU",
+        "user_profile": {
+            "avatar_hash": "gde41167d309",
+            "image_72": "https:\/\/secure.gravatar.com\/avatar\/ede41167d309b977e5c67645d9a1a699.jpg?s=72&d=https%3A%2F%2Fa.slack-edge.com%2Fdf10d%2Fimg%2Favatars%2Fava_0001-72.png",
+            "first_name": "Ilia",
+            "real_name": "Ilia Dobkin",
+            "display_name": "Ilia",
+            "team": "T2HHNN1FU",
+            "name": "jedi_jew",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "Il6oK",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "nice"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "user": "U2J30FCLW",
+        "type": "message",
+        "ts": "1477621108.000005",
+        "text": "<https:\/\/www.tweed.com\/collections\/available\/products\/palm-tree-cbd-leafs-by-snoop>",
+        "team": "T2HHNN1FU",
+        "user_team": "T2HHNN1FU",
+        "source_team": "T2HHNN1FU",
+        "user_profile": {
+            "avatar_hash": "gc49a37283df",
+            "image_72": "https:\/\/secure.gravatar.com\/avatar\/bc49a37283dfa139af6916bb32030146.jpg?s=72&d=https%3A%2F%2Fa.slack-edge.com%2Fdf10d%2Fimg%2Favatars%2Fava_0017-72.png",
+            "first_name": "Irina",
+            "real_name": "Irina",
+            "display_name": "ira_feeds",
+            "team": "T2HHNN1FU",
+            "name": "ira_feeds",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "attachments": [
+            {
+                "service_name": "Tweed",
+                "title": "PALM TREE CBD (Leafs By Snoop)",
+                "title_link": "https:\/\/www.tweed.com\/collections\/available\/products\/palm-tree-cbd-leafs-by-snoop",
+                "text": "THC: 8.71\/ CBD: 9.76 ↓Also of Note THC and CBD amounts listed for this strain have been tested by Tweed. This product has not been cold-pasteurized. To learn mo",
+                "fallback": "Tweed: PALM TREE CBD (Leafs By Snoop)",
+                "thumb_url": "http:\/\/cdn.shopify.com\/s\/files\/1\/0266\/0901\/products\/Untitled-44_grande.png?v=1477513710",
+                "thumb_width": 41,
+                "thumb_height": 40,
+                "fields": [
+                    {
+                        "title": "Price",
+                        "value": "From $7.20 CAD",
+                        "short": true
+                    },
+                    {
+                        "title": "Brand",
+                        "value": "Leafs by Snoop",
+                        "short": true
+                    }
+                ],
+                "from_url": "https:\/\/www.tweed.com\/collections\/available\/products\/palm-tree-cbd-leafs-by-snoop",
+                "service_icon": "http:\/\/cdn.shopify.com\/s\/files\/1\/0266\/0901\/t\/16\/assets\/favicon.png?17894041713191168692",
+                "id": 1
+            }
+        ],
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "ueWRO",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "link",
+                                "url": "https:\/\/www.tweed.com\/collections\/available\/products\/palm-tree-cbd-leafs-by-snoop"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "user": "U2J30FCLW",
+        "type": "message",
+        "ts": "1477621115.000007",
+        "text": "that one is similar to Devon",
+        "team": "T2HHNN1FU",
+        "user_team": "T2HHNN1FU",
+        "source_team": "T2HHNN1FU",
+        "user_profile": {
+            "avatar_hash": "gc49a37283df",
+            "image_72": "https:\/\/secure.gravatar.com\/avatar\/bc49a37283dfa139af6916bb32030146.jpg?s=72&d=https%3A%2F%2Fa.slack-edge.com%2Fdf10d%2Fimg%2Favatars%2Fava_0017-72.png",
+            "first_name": "Irina",
+            "real_name": "Irina",
+            "display_name": "ira_feeds",
+            "team": "T2HHNN1FU",
+            "name": "ira_feeds",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "FwcA",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "that one is similar to Devon"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "user": "U2J30FCLW",
+        "type": "message",
+        "ts": "1477621164.000008",
+        "text": "the breakdown is a bit strange though - its supposedly focusing and sleepy at the same time",
+        "team": "T2HHNN1FU",
+        "user_team": "T2HHNN1FU",
+        "source_team": "T2HHNN1FU",
+        "user_profile": {
+            "avatar_hash": "gc49a37283df",
+            "image_72": "https:\/\/secure.gravatar.com\/avatar\/bc49a37283dfa139af6916bb32030146.jpg?s=72&d=https%3A%2F%2Fa.slack-edge.com%2Fdf10d%2Fimg%2Favatars%2Fava_0017-72.png",
+            "first_name": "Irina",
+            "real_name": "Irina",
+            "display_name": "ira_feeds",
+            "team": "T2HHNN1FU",
+            "name": "ira_feeds",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "thl",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "the breakdown is a bit strange though - its supposedly focusing and sleepy at the same time"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    }
+]

@@ -34,6 +34,7 @@ Selections are saved to `manifest.json` (gitignored).
 | `make review` | Start the web UI on port 8765 |
 | `make hydrate` | Copy export + download attachments via embedded `xoxe` URLs |
 | `make preset-skips` | Mark preset channels as skip in `manifest.json` |
+| `make prepare-export` | Write `prepared-export/` (filtered Slack shape for mmetl) |
 
 ## Environment
 
@@ -58,8 +59,8 @@ Edit `presets/levkin-skips.json` (or copy it) for workspace-specific channels to
 
 ## Mattermost import (after review)
 
-1. Build a filtered export from `manifest.json` (prepare-export — planned).
-2. [mmetl](https://github.com/mattermost/mmetl) `transform slack`
+1. `make prepare-export` — writes `prepared-export/` from `manifest.json` (pytest-covered; not yet run through mmetl/mmctl).
+2. [mmetl](https://github.com/mattermost/mmetl) `transform slack` on `prepared-export/`
 3. [mmctl](https://docs.mattermost.com/administration-guide/manage/mmctl-command-line-tool.html) `import`
 
 Docs: [Migrate from Slack](https://docs.mattermost.com/administration-guide/onboard/migrate-from-slack.html)

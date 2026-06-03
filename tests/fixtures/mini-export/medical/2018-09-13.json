@@ -1,0 +1,84 @@
+[
+    {
+        "text": "",
+        "files": [
+            {
+                "id": "FCT24D5B7",
+                "created": 1536844410,
+                "timestamp": 1536844410,
+                "mimetype": "application\/pdf",
+                "filetype": "pdf",
+                "pretty_type": "PDF",
+                "user": "U2HHNN1HQ",
+                "user_team": "T2HHNN1FU",
+                "editable": false,
+                "size": 8190867,
+                "mode": "hosted",
+                "is_external": false,
+                "external_type": "",
+                "is_public": true,
+                "public_url_shared": false,
+                "display_as_bot": false,
+                "username": "",
+                "name": "img20180913_09120499.pdf",
+                "title": "img20180913_09120499.pdf",
+                "is_modified_by_ai": false,
+                "url_private": "https:\/\/files.slack.com\/files-pri\/T2HHNN1FU-FCT24D5B7\/img20180913_09120499.pdf?token=xoxe-85600749538-11214969224067-11215699816469-13b604e355c6cb0f8b9d8a5c2dd39dd1",
+                "url_private_download": "https:\/\/files.slack.com\/files-pri\/T2HHNN1FU-FCT24D5B7\/download\/img20180913_09120499.pdf?token=xoxe-85600749538-11214969224067-11215699816469-13b604e355c6cb0f8b9d8a5c2dd39dd1",
+                "media_display_type": "unknown",
+                "thumb_pdf": "https:\/\/files.slack.com\/files-tmb\/T2HHNN1FU-FCT24D5B7-45e94cde7b\/img20180913_09120499_thumb_pdf.png?t=xoxe-85600749538-11214969224067-11215699816469-13b604e355c6cb0f8b9d8a5c2dd39dd1",
+                "thumb_pdf_w": 930,
+                "thumb_pdf_h": 1196,
+                "permalink": "https:\/\/levkine.slack.com\/files\/U2HHNN1HQ\/FCT24D5B7\/img20180913_09120499.pdf",
+                "permalink_public": "https:\/\/slack-files.com\/T2HHNN1FU-FCT24D5B7-e76617f641",
+                "is_starred": false,
+                "skipped_shares": true,
+                "has_rich_preview": false,
+                "file_access": "visible"
+            }
+        ],
+        "upload": true,
+        "user": "U2HHNN1HQ",
+        "display_as_bot": false,
+        "type": "message",
+        "ts": "1536844412.000100"
+    },
+    {
+        "user": "U2J30FCLW",
+        "type": "message",
+        "ts": "1536844629.000100",
+        "client_msg_id": "a0e588b0-0bf3-442a-bf02-edfbea2bec31",
+        "text": "Can you email so I can forward? ",
+        "team": "T2HHNN1FU",
+        "user_team": "T2HHNN1FU",
+        "source_team": "T2HHNN1FU",
+        "user_profile": {
+            "avatar_hash": "gc49a37283df",
+            "image_72": "https:\/\/secure.gravatar.com\/avatar\/bc49a37283dfa139af6916bb32030146.jpg?s=72&d=https%3A%2F%2Fa.slack-edge.com%2Fdf10d%2Fimg%2Favatars%2Fava_0017-72.png",
+            "first_name": "Irina",
+            "real_name": "Irina",
+            "display_name": "ira_feeds",
+            "team": "T2HHNN1FU",
+            "name": "ira_feeds",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "Bv=9",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Can you email so I can forward?"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    }
+]

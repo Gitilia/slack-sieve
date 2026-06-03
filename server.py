@@ -315,6 +315,16 @@ class ReviewHandler(BaseHTTPRequestHandler):
             limit = min(int((qs.get("limit") or ["80"])[0]), 200)
             return self._send_json(self.export.search_global(query, limit=limit))
 
+        if path == "/api/search-files":
+            query = (qs.get("q") or [""])[0]
+            file_type = (qs.get("type") or ["all"])[0]
+            limit = min(int((qs.get("limit") or ["80"])[0]), 200)
+            return self._send_json(
+                self.export.search_files_global(
+                    query, file_type=file_type, limit=limit
+                )
+            )
+
         if path.startswith("/api/channels/") and path.endswith("/search"):
             channel_name = path.split("/")[3]
             query = (qs.get("q") or [""])[0]
@@ -386,6 +396,9 @@ class ReviewHandler(BaseHTTPRequestHandler):
                 saved_messages = entry.get("messages") or entry.get("message_selections")
                 if not isinstance(saved_messages, dict):
                     saved_messages = {}
+                prev = current["channels"].get(name) or {}
+                prev_messages = prev.get("messages") if isinstance(prev.get("messages"), dict) else {}
+                merged_messages = {**prev_messages, **saved_messages}
                 current["channels"][name] = {
                     "import": status in ("import", "partial"),
                     "status": status,
@@ -395,7 +408,7 @@ class ReviewHandler(BaseHTTPRequestHandler):
                     "notes": entry.get("notes") or "",
                     "mattermost_channel": entry.get("mattermost_channel") or "",
                     "mattermost_team": entry.get("mattermost_team") or "",
-                    "messages": saved_messages,
+                    "messages": merged_messages,
                 }
 
         if isinstance(body.get("users"), dict):
@@ -424,9 +437,19 @@ def main() -> int:
     )
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=8765)
+    parser.add_argument(
+        "--manifest",
+        default=os.environ.get("SLACK_MANIFEST_PATH"),
+        help="Path to manifest.json (default: repo manifest.json)",
+    )
     args = parser.parse_args()
 
     paths = resolve_paths(args.export)
+    manifest_path = (
+        Path(args.manifest).expanduser().resolve()
+        if args.manifest
+        else paths.manifest_json
+    )
     try:
         export = SlackExport(paths.root)
     except FileNotFoundError as exc:
@@ -440,13 +463,13 @@ def main() -> int:
     handler_cls = type(
         "BoundReviewHandler",
         (ReviewHandler,),
-        {"export": export, "manifest_path": paths.manifest_json},
+        {"export": export, "manifest_path": manifest_path},
     )
 
     server = ThreadingHTTPServer((args.host, args.port), handler_cls)
     print(f"Slack import review UI: http://{args.host}:{args.port}")
     print(f"Export: {paths.root}")
-    print(f"Manifest: {paths.manifest_json}")
+    print(f"Manifest: {manifest_path}")
     try:
         server.serve_forever()
     except KeyboardInterrupt:

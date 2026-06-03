@@ -169,6 +169,7 @@ class SlackExport:
 
     def channel_dirs(self) -> list[Path]:
         skip = {
+            "__uploads",
             "channels.json",
             "users.json",
             "canvases.json",
@@ -371,6 +372,108 @@ class SlackExport:
             "total_messages": total_messages,
             "channels": channels,
             "users": users,
+        }
+
+    @staticmethod
+    def classify_file(file: dict[str, Any]) -> str:
+        """Rough file bucket for search/filter UI."""
+        mt = (file.get("mimetype") or "").lower()
+        name = (file.get("name") or "").lower()
+        ext = name.rsplit(".", 1)[-1] if "." in name else ""
+
+        if mt.startswith("image/") or ext in {
+            "png",
+            "jpg",
+            "jpeg",
+            "gif",
+            "webp",
+            "bmp",
+            "svg",
+            "heic",
+        }:
+            return "image"
+        if ext == "pdf" or mt == "application/pdf":
+            return "pdf"
+        if ext in {"doc", "docx"} or "word" in mt:
+            return "doc"
+        if ext in {"xls", "xlsx", "csv"} or "spreadsheet" in mt or "excel" in mt:
+            return "spreadsheet"
+        if ext in {"ppt", "pptx"}:
+            return "slides"
+        if ext in {"zip", "rar", "7z", "gz"}:
+            return "archive"
+        if ext in {"mp4", "mov", "webm", "avi"} or mt.startswith("video/"):
+            return "video"
+        if ext in {"mp3", "m4a", "wav"} or mt.startswith("audio/"):
+            return "audio"
+        if ext in {"txt", "md", "log", "json"} or mt.startswith("text/"):
+            return "text"
+        return "other"
+
+    def message_file_kinds(self, msg: dict[str, Any]) -> set[str]:
+        return {self.classify_file(f) for f in msg.get("files") or []}
+
+    def search_files_global(
+        self,
+        query: str = "",
+        *,
+        file_type: str = "all",
+        limit: int = 80,
+    ) -> dict[str, Any]:
+        """Find messages with attachments across all channels."""
+        q = query.strip()
+        pattern = re.compile(re.escape(q), re.IGNORECASE) if q else None
+        type_filter = (file_type or "all").strip().lower()
+        hits: list[dict[str, Any]] = []
+
+        for folder in self.channel_dirs():
+            if len(hits) >= limit:
+                break
+            channel_name = folder.name
+            for date in self.list_channel_date_files(channel_name):
+                if len(hits) >= limit:
+                    break
+                for raw in self.read_messages_file(channel_name, date):
+                    normalized = self.normalize_message(raw, channel_name, date)
+                    files = normalized.get("files") or []
+                    if not files:
+                        continue
+                    kinds = self.message_file_kinds(normalized)
+                    if type_filter != "all" and type_filter not in kinds:
+                        continue
+                    if pattern:
+                        hay = " ".join(
+                            [
+                                normalized.get("text") or "",
+                                normalized.get("user_name") or "",
+                                channel_name,
+                                " ".join(f.get("name") or "" for f in files),
+                            ]
+                        )
+                        if not pattern.search(hay):
+                            continue
+                    matching = files
+                    if type_filter != "all":
+                        matching = [
+                            f
+                            for f in files
+                            if self.classify_file(f) == type_filter
+                        ]
+                    hits.append(
+                        {
+                            **normalized,
+                            "matching_files": matching,
+                            "file_kinds": sorted(kinds),
+                        }
+                    )
+                    if len(hits) >= limit:
+                        break
+
+        return {
+            "query": q,
+            "file_type": type_filter,
+            "hits": hits,
+            "total": len(hits),
         }
 
     def search_channels(self, query: str) -> list[dict[str, Any]]:

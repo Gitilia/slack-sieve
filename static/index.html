@@ -12,12 +12,29 @@
         <h1>Slack import review</h1>
         <div class="stats" id="stats"></div>
         <div class="global-search-wrap">
-          <input
-            type="search"
-            id="global-search"
-            placeholder="Search channels & messages… (press /)"
-            autocomplete="off"
-          />
+          <div class="global-search-row">
+            <select id="global-search-mode" title="Search scope">
+              <option value="text">Text</option>
+              <option value="files">Files (all channels)</option>
+            </select>
+            <select id="global-file-type" class="hidden" title="Attachment type">
+              <option value="all">All types</option>
+              <option value="image">Images</option>
+              <option value="pdf">PDF</option>
+              <option value="doc">Word</option>
+              <option value="spreadsheet">Spreadsheets</option>
+              <option value="slides">Slides</option>
+              <option value="video">Video</option>
+              <option value="text">Text files</option>
+              <option value="other">Other</option>
+            </select>
+            <input
+              type="search"
+              id="global-search"
+              placeholder="Search channels & messages… (press /)"
+              autocomplete="off"
+            />
+          </div>
           <div class="search-results hidden" id="global-search-results"></div>
         </div>
         <div class="actions">
@@ -33,7 +50,7 @@
               <option value="all">All</option>
               <option value="undecided">Undecided</option>
               <option value="import">Import</option>
-              <option value="partial">Cherry-pick</option>
+              <option value="partial">Has picks</option>
               <option value="skip">Skip</option>
             </select>
             <label class="chk"><input type="checkbox" id="filter-hide-archived" /> Hide archived</label>
@@ -73,6 +90,16 @@
             <span class="msg-nav-status" id="msg-nav-status">—</span>
           </div>
           <input type="search" id="message-search" placeholder="Filter messages…" />
+          <select id="filter-attachment-type" title="Show messages with this attachment type">
+            <option value="all">All msgs</option>
+            <option value="any">Has any file</option>
+            <option value="image">Has image</option>
+            <option value="pdf">Has PDF</option>
+            <option value="doc">Has doc</option>
+            <option value="spreadsheet">Has spreadsheet</option>
+          </select>
+          <button type="button" class="btn-mini" id="btn-select-images" title="Toggle import for visible image messages">Select images in view</button>
+          <button type="button" class="btn-mini" id="btn-select-files" title="Toggle import for visible file attachments">Select files in view</button>
           <label class="chk"><input type="checkbox" id="filter-hide-bots" /> Hide bots</label>
           <label class="chk"><input type="checkbox" id="filter-hide-system" checked /> Hide system</label>
           <label class="chk"><input type="checkbox" id="filter-only-selected" /> Only selected</label>

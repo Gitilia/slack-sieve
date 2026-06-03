@@ -1,0 +1,68 @@
+[
+  {
+    "id": "C0121TJUSUD",
+    "name": "zoey",
+    "created": 1587214815,
+    "creator": "U2HHNN1HQ",
+    "is_archived": false,
+    "is_general": false,
+    "members": [
+      "U2HHNN1HQ",
+      "U2J30FCLW"
+    ],
+    "topic": {
+      "value": "",
+      "creator": "",
+      "last_set": 0
+    },
+    "purpose": {
+      "value": "",
+      "creator": "",
+      "last_set": 0
+    }
+  },
+  {
+    "id": "C2KPK5G8N",
+    "name": "153niagara",
+    "created": 1475689652,
+    "creator": "U2HHNN1HQ",
+    "is_archived": false,
+    "is_general": false,
+    "members": [
+      "U2HHNN1HQ",
+      "U2J30FCLW"
+    ],
+    "topic": {
+      "value": "",
+      "creator": "",
+      "last_set": 0
+    },
+    "purpose": {
+      "value": "",
+      "creator": "",
+      "last_set": 0
+    }
+  },
+  {
+    "id": "C2KQHKAV8",
+    "name": "medical",
+    "created": 1475691337,
+    "creator": "U2HHNN1HQ",
+    "is_archived": false,
+    "is_general": false,
+    "members": [
+      "U2HHNN1HQ",
+      "U2J30FCLW"
+    ],
+    "topic": {
+      "value": "",
+      "creator": "",
+      "last_set": 0
+    },
+    "purpose": {
+      "value": "",
+      "creator": "",
+      "last_set": 0
+    }
+  }
+]
