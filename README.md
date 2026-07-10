@@ -3,7 +3,7 @@
 Sieve your [Slack workspace export](https://slack.com/help/articles/201658943-Export-your-workspace-data) before [Mattermost](https://mattermost.com) import — triage channels, cherry-pick messages, preview attachments.
 
 ```text
-Slack export → hydrate (attachments) → review UI → manifest.json → (prepare-export) → mmetl → mmctl
+Slack export → hydrate → review UI → manifest.json → prepare-export → mmetl → mmctl
 ```
 
 ## Quick start
@@ -59,9 +59,12 @@ Edit `presets/levkin-skips.json` (or copy it) for workspace-specific channels to
 
 ## Mattermost import (after review)
 
-1. `make prepare-export` — writes `prepared-export/` from `manifest.json` (pytest-covered; not yet run through mmetl/mmctl).
-2. [mmetl](https://github.com/mattermost/mmetl) `transform slack` on `prepared-export/`
-3. [mmctl](https://docs.mattermost.com/administration-guide/manage/mmctl-command-line-tool.html) `import`
+1. Set optional `mattermost_channel` renames and `user_emails` in `manifest.json`.
+2. `make prepare-export` — writes `prepared-export/` (pytest-covered).
+3. Zip that folder; [mmetl](https://github.com/mattermost/mmetl) `transform slack --team <team> …`
+4. [mmctl](https://docs.mattermost.com/administration-guide/manage/mmctl-command-line-tool.html) `import process --bypass-upload` on the Mattermost host
+
+**Levkin:** import completed 2026-07-10 — see [docs/HANDOFF.md](docs/HANDOFF.md) for channel map and caveats.
 
 Docs: [Migrate from Slack](https://docs.mattermost.com/administration-guide/onboard/migrate-from-slack.html)
 
@@ -72,7 +75,7 @@ Docs: [Migrate from Slack](https://docs.mattermost.com/administration-guide/onbo
 
 ## Handoff
 
-Ongoing Levkin migration status, review order, and TODOs: **[docs/HANDOFF.md](docs/HANDOFF.md)**
+Levkin migration status and channel map: **[docs/HANDOFF.md](docs/HANDOFF.md)**
 
 ## Remote
 

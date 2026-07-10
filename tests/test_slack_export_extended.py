@@ -190,7 +190,7 @@ def test_fetch_file_bytes_remote(export_with_synthetic, monkeypatch):
 
     monkeypatch.setattr("urllib.request.urlopen", lambda *a, **k: _Resp())
     rec_entry = export_with_synthetic.ensure_file_index()["F1"]
-    rec_entry["url_private_download"] = "https://files.slack.com/x?token=xoxe-test"
+    rec_entry["url_private_download"] = "https://files.slack.com/x?token=xoxe-REDACTED"
 
     data, meta = export_with_synthetic.fetch_file_bytes("F1")
     assert data == b"remote-bytes"

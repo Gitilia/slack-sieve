@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -13,6 +14,13 @@ DEFAULT_SRC = Path.home() / "Downloads/Levkin Slack export enriched"
 DST = REPO / "tests" / "fixtures" / "mini-export"
 CHANNELS = ("medical", "zoey", "153niagara")
 MAX_DAY_FILES = 4
+SLACK_TOKEN_RE = re.compile(
+    r"xoxe-[0-9A-Za-z.-]+|xoxp-[0-9A-Za-z-]+|xoxb-[0-9A-Za-z-]+|xoxc-[0-9A-Za-z-]+"
+)
+
+
+def redact_tokens(text: str) -> str:
+    return SLACK_TOKEN_RE.sub("xoxe-REDACTED", text)
 
 
 def main() -> int:
@@ -44,8 +52,9 @@ def main() -> int:
             continue
         ddir.mkdir()
         for jf in sorted(sdir.glob("*.json"))[:MAX_DAY_FILES]:
-            shutil.copy2(jf, ddir / jf.name)
-            data = json.loads(jf.read_text(encoding="utf-8"))
+            raw = jf.read_text(encoding="utf-8")
+            (ddir / jf.name).write_text(redact_tokens(raw), encoding="utf-8")
+            data = json.loads(raw)
             if isinstance(data, list):
                 total_msgs += len(data)
 

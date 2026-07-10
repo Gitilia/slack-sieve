@@ -189,7 +189,7 @@ def test_fetch_http_error(rich_export, monkeypatch):
             "name": "b.bin",
             "local_relpath": "__uploads/X2/b.bin",
             "local_exists": False,
-            "url_private_download": "https://example.com/x?token=xoxe-abc",
+            "url_private_download": "https://example.com/x?token=xoxe-REDACTED",
         }
     }
 

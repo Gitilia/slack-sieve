@@ -1,0 +1,12 @@
+# Slack export fixtures historically embedded expired xoxe URL tokens.
+# Working tree is redacted to xoxe-REDACTED; allowlist covers pre-redaction commits.
+title = "slack-sieve"
+
+[allowlist]
+description = "Test fixtures (tokens redacted going forward)"
+paths = [
+  '''tests/fixtures/.*''',
+]
+regexes = [
+  '''xoxe-REDACTED''',
+]
