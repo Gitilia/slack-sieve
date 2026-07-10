@@ -1,5 +1,8 @@
 manifest.json
 prepared-export/
+prepared-export.zip
+*.bulk-import.zip
+.tools/
 node_modules/
 test-results/
 playwright-report/
