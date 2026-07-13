@@ -2,6 +2,9 @@
 # Working tree is redacted to xoxe-REDACTED; allowlist covers pre-redaction commits.
 title = "slack-sieve"
 
+[extend]
+useDefault = true
+
 [allowlist]
 description = "Test fixtures (tokens redacted going forward)"
 paths = [
