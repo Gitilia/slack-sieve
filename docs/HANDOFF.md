@@ -9,7 +9,7 @@
 
 ## Status: Levkin Slack → Mattermost **done** (2026-07-10)
 
-Filtered archive is live on **https://slack.levkin.ca** (team `levkin`, VM `10.0.10.237`).
+Filtered archive is live on **https://slack.levkin.ca** (team `levkin`, VM `10.255.255.1`).
 
 - **18 channels**, ~**299 posts** + attachments (from ~765 cherry-picked Slack messages)
 - Users: Slack `jedi_jew` → MM `ilia`, `ira_feeds` → `ira` (both added to imported channels)
