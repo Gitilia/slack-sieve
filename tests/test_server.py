@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-import json
-
 
 def test_health(api):
     data = api["get"]("/api/health")

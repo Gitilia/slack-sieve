@@ -171,9 +171,7 @@ def text_is_factual(text: str) -> bool:
         return True
     if DATA_PHONE.search(text) or DATA_MONEY.search(text) or DATA_EMAIL.search(text):
         return True
-    if DATA_ADDRESS.search(text) and DATA_DATE.search(text):
-        return True
-    return False
+    return bool(DATA_ADDRESS.search(text) and DATA_DATE.search(text))
 
 
 def looks_conversational(text: str) -> bool:
@@ -184,9 +182,7 @@ def looks_conversational(text: str) -> bool:
     if text.count("?") >= 2 and len(text) < 500:
         return True
     # Short back-and-forth without hard facts.
-    if len(text) < 80 and not has_data_signals(text):
-        return True
-    return False
+    return len(text) < 80 and not has_data_signals(text)
 
 
 def is_name_list_message(text: str) -> bool:
@@ -295,9 +291,7 @@ def msg_selection(
             if latest_draft_files and fid in latest_draft_files:
                 files[fid] = True
             continue
-        if is_doc(f) or informative_filename(f.get("name") or ""):
-            files[fid] = True
-        elif is_image(f) and informative_image(f, text):
+        if is_doc(f) or informative_filename(f.get("name") or "") or is_image(f) and informative_image(f, text):
             files[fid] = True
     return {
         "action": "import",

@@ -5,11 +5,16 @@ from __future__ import annotations
 import io
 import json
 import zipfile
-from pathlib import Path
 
 import pytest
 
-from slack_export import SlackExport, load_json, resolve_paths, slack_ts_to_iso, user_display
+from slack_export import (
+    SlackExport,
+    load_json,
+    resolve_paths,
+    slack_ts_to_iso,
+    user_display,
+)
 
 
 def test_slack_ts_to_iso():

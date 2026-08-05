@@ -6,7 +6,6 @@ import importlib.util
 import json
 import shutil
 import socket
-import sys
 import time
 import urllib.error
 import urllib.request
@@ -15,6 +14,7 @@ from pathlib import Path
 import pytest
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
+
 FIXTURE_EXPORT = REPO_ROOT / "tests" / "fixtures" / "mini-export"
 TEST_MANIFEST = REPO_ROOT / "tests" / "fixtures" / "test-manifest.json"
 
@@ -43,7 +43,6 @@ def fixture_export_path() -> Path:
 
 @pytest.fixture
 def export(fixture_export_path):
-    sys.path.insert(0, str(REPO_ROOT))
     from slack_export import SlackExport
 
     return SlackExport(fixture_export_path)
@@ -70,7 +69,7 @@ def _free_port() -> int:
         return s.getsockname()[1]
 
 
-def _wait_health(url: str, timeout: float = 8.0) -> None:
+def _wait_health(url: str, timeout: float = 30.0) -> None:
     deadline = time.time() + timeout
     while time.time() < deadline:
         try:
@@ -89,7 +88,6 @@ def review_server(tmp_path_factory):
     import threading
     from http.server import ThreadingHTTPServer
 
-    sys.path.insert(0, str(REPO_ROOT))
     from server import ReviewHandler
     from slack_export import SlackExport
 

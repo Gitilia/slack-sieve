@@ -9,7 +9,6 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-
 DEFAULT_EXPORT = Path.home() / "Downloads" / "slack-export"
 
 
