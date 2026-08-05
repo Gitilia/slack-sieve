@@ -83,7 +83,7 @@ Levkin migration status and channel map: **[docs/HANDOFF.md](docs/HANDOFF.md)**
 git@git.levkin.ca:ilia/slack-sieve.git
 ```
 
-SSH uses LAN `10.255.255.1` via `Host git.levkin.ca` in `~/.ssh/config` (see homelab ansible docs).
+SSH to Gitea uses your local `~/.ssh/config` `Host git.levkin.ca` entry (see private ansible docs).
 
 ## License
 
