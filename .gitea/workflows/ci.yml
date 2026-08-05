@@ -32,7 +32,7 @@ jobs:
   python-ci:
     needs: skip-ci-check
     if: needs.skip-ci-check.outputs.should-skip != '1'
-    runs-on: [homelab, self-hosted, linux, python]
+    runs-on: [homelab, self-hosted, linux]
     container:
       # node image: actions/checkout@v4 needs Node; install python3 in-job
       image: node:20-bookworm
