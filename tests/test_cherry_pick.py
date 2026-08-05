@@ -60,7 +60,7 @@ def test_wilson_not_in_auto_channels(cherry_pick):
 
 
 def test_dry_run_pick_count(cherry_pick, export, empty_manifest, tmp_path, monkeypatch):
-    path, manifest = empty_manifest
+    _path, manifest = empty_manifest
     monkeypatch.setattr(cherry_pick, "MANIFEST_PATH", tmp_path / "manifest.json")
     monkeypatch.setattr(cherry_pick, "DEFAULT_EXPORT", export.paths.root)
 

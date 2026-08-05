@@ -2,12 +2,11 @@
 
 from __future__ import annotations
 
-import io
 import json
 import urllib.error
 import urllib.request
-import zipfile
 from pathlib import Path
+
 import pytest
 
 
@@ -117,9 +116,10 @@ def test_manifest_post_skips_non_dict_user(api):
 
 
 def test_safe_export_path_rejects_dotdot():
+    from unittest.mock import Mock
+
     import server
     from slack_export import SlackExport
-    from unittest.mock import Mock
 
     root = Path(__file__).resolve().parents[1] / "tests/fixtures/mini-export"
     handler = Mock(spec=server.ReviewHandler)
