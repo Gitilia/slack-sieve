@@ -112,7 +112,7 @@ make test
 
 | P | Task | Owner | Status |
 |---|------|-------|--------|
-| — | Levkin triage + Mattermost import | @you / @agent | ✅ done 2026-07-10 |
+| — | Levkin triage + Mattermost import | @you / @agent | Done 2026-07-10 |
 | **P3** | Re-hydrate 13 files that returned HTTP 401 | @you | optional |
 | **P3** | Optionally re-import missing thread parents | @you | optional |
 
