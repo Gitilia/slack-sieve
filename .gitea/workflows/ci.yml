@@ -49,7 +49,7 @@ jobs:
           pip install bandit pip-audit ruff --break-system-packages
 
       - name: Ruff lint
-        run: ruff check . || true
+        run: ruff check .
 
       - name: Bandit (advisory)
         run: bandit -r . -q || true
@@ -61,7 +61,7 @@ jobs:
         run: |
           if [ -d tests ] || ls test_*.py *_test.py 2>/dev/null; then
             pip install pytest --break-system-packages
-            pytest -q || true
+            pytest -q
           else
             echo "No tests found — skip"
           fi
