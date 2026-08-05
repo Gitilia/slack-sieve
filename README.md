@@ -83,4 +83,4 @@ Levkin migration status and channel map: **[docs/HANDOFF.md](docs/HANDOFF.md)**
 git@git.levkin.ca:ilia/slack-sieve.git
 ```
 
-SSH uses LAN `10.0.10.169` via `Host git.levkin.ca` in `~/.ssh/config` (see homelab ansible docs).
+SSH uses LAN `10.0.10.x` via `Host git.levkin.ca` in `~/.ssh/config` (see homelab ansible docs).
