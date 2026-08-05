@@ -49,7 +49,7 @@ jobs:
           pip install bandit pip-audit ruff --break-system-packages
 
       - name: Ruff lint
-        run: python3 -m ruff check . --isolated
+        run: python3 -m ruff check .
 
       - name: Bandit (advisory)
         run: bandit -r . -q || true
@@ -58,11 +58,12 @@ jobs:
         run: pip-audit -r requirements.txt 2>/dev/null || pip-audit 2>/dev/null || true
 
       - name: Pytest
+        env:
+          PYTHONPATH: .
         run: |
           if [ -d tests ] || ls test_*.py *_test.py 2>/dev/null; then
-            pip install pytest --break-system-packages
-            export PYTHONPATH=.
-            python3 -m pytest -q
+            pip install -r requirements-dev.txt --break-system-packages
+            python3 -m pytest -q --tb=short
           else
             echo "No tests found — skip"
           fi
