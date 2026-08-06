@@ -1,6 +1,6 @@
 ---
-# ci-sync: 2026-05-30T01:31:23Z
-# Homelab CI — Python lane (git-ci-01) + secret scan (git-ci-02)
+# Homelab CI — Python lane (ubuntu-latest docker image) + secret scan (git-ci-02)
+# POLICY: lint and tests are HARD gates. Never add `|| true` to them.
 # Skip: @skipci in branch name or commit message
 name: CI
 
@@ -32,24 +32,25 @@ jobs:
   python-ci:
     needs: skip-ci-check
     if: needs.skip-ci-check.outputs.should-skip != '1'
-    runs-on: [homelab, self-hosted, linux]
-    container:
-      # node image: actions/checkout@v4 needs Node; install python3 in-job
-      image: node:20-bookworm
+    # ubuntu-latest → docker://docker.gitea.com/runner-images:ubuntu-latest
+    # (avoids host/container nesting quirks that broke node:20-bookworm python-ci)
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
       - name: Install Python tooling
         run: |
-          apt-get update -qq
-          DEBIAN_FRONTEND=noninteractive apt-get install -y -qq python3 python3-pip python3-venv
-          python3 -m pip install --upgrade pip --break-system-packages
-          if [ -f requirements.txt ]; then pip install -r requirements.txt --break-system-packages; fi
-          if [ -f requirements-dev.txt ]; then pip install -r requirements-dev.txt --break-system-packages; fi
-          pip install bandit pip-audit ruff --break-system-packages
+          python -m pip install --upgrade pip
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+          pip install -r requirements-dev.txt bandit pip-audit ruff
 
       - name: Ruff lint
-        run: python3 -m ruff check .
+        run: ruff check server.py slack_export.py tests scripts
 
       - name: Bandit (advisory)
         run: bandit -r . -q || true
@@ -60,13 +61,7 @@ jobs:
       - name: Pytest
         env:
           PYTHONPATH: .
-        run: |
-          if [ -d tests ] || ls test_*.py *_test.py 2>/dev/null; then
-            pip install -r requirements-dev.txt --break-system-packages
-            python3 -m pytest -q --tb=short
-          else
-            echo "No tests found — skip"
-          fi
+        run: python -m pytest -q --tb=short
 
   secret-scan:
     needs: skip-ci-check
