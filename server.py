@@ -15,7 +15,15 @@ from datetime import datetime, timezone
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import parse_qs, unquote, urlparse
+from urllib.parse import (
+    parse_qs,
+    parse_qsl,
+    unquote,
+    urlencode,
+    urlparse,
+    urlsplit,
+    urlunsplit,
+)
 
 from slack_export import SlackExport, resolve_paths
 
@@ -48,6 +56,57 @@ def save_manifest(path: Path, data: dict) -> None:
 
 
 _W_NS = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+_TOKEN_QUERY_KEYS = frozenset(
+    {
+        "t",
+        "token",
+        "access_token",
+        "auth",
+        "pub_secret",
+        "secret",
+        "sig",
+        "signature",
+        "key",
+        "api_key",
+        "x-amz-signature",
+        "x-amz-security-token",
+        "x-amz-credential",
+    }
+)
+_URL_FIELDS_TO_SANITIZE = frozenset({"url_private", "url_private_download"})
+
+
+def strip_url_tokens(url: str) -> str:
+    """Remove token/secret query parameters from Slack private file URLs."""
+    parts = urlsplit(url)
+    if not parts.query:
+        return url
+    kept = [
+        (k, v)
+        for k, v in parse_qsl(parts.query, keep_blank_values=True)
+        if k.lower() not in _TOKEN_QUERY_KEYS
+        and "token" not in k.lower()
+        and "secret" not in k.lower()
+    ]
+    return urlunsplit(
+        (parts.scheme, parts.netloc, parts.path, urlencode(kept), parts.fragment)
+    )
+
+
+def sanitize_json_payload(payload: object) -> object:
+    """Recursively strip token query params from private file URLs in API responses."""
+    if isinstance(payload, dict):
+        return {
+            k: (
+                strip_url_tokens(v)
+                if k in _URL_FIELDS_TO_SANITIZE and isinstance(v, str)
+                else sanitize_json_payload(v)
+            )
+            for k, v in payload.items()
+        }
+    if isinstance(payload, list):
+        return [sanitize_json_payload(item) for item in payload]
+    return payload
 
 
 def docx_to_html(path: Path) -> str:
@@ -74,14 +133,17 @@ def file_preview_payload_bytes(raw: bytes, name: str) -> dict:
             with zipfile.ZipFile(io.BytesIO(raw)) as zf:
                 xml_bytes = zf.read("word/document.xml")
             root = ET.fromstring(xml_bytes)
+            lines: list[str] = []
             blocks: list[str] = []
             for para in root.iter(f"{_W_NS}p"):
                 runs = [node.text for node in para.iter(f"{_W_NS}t") if node.text]
                 line = "".join(runs).strip()
                 if line:
+                    lines.append(line)
                     blocks.append(f"<p>{html.escape(line)}</p>")
             body = "".join(blocks) or "<p><em>Empty document</em></p>"
-            return {"ok": True, "kind": "html", "html": body}
+            plain = "\n\n".join(lines) or "Empty document"
+            return {"ok": True, "kind": "text", "text": plain, "html": body}
         except (zipfile.BadZipFile, KeyError, ET.ParseError) as exc:
             return {"ok": False, "error": f"Could not read DOCX: {exc}"}
 
@@ -95,12 +157,18 @@ def file_preview_payload_bytes(raw: bytes, name: str) -> dict:
         "quip-canvas-content" in lower
         or lower.lstrip().startswith(("<!doctype", "<html", "<div", "<h1"))
     ):
-        return {"ok": True, "kind": "html", "html": text}
+        return {
+            "ok": True,
+            "kind": "text",
+            "text": text,
+            "html": f"<pre class='text-preview'>{html.escape(text)}</pre>",
+        }
 
     if lower_name.endswith((".txt", ".md", ".csv", ".log", ".json")):
         return {
             "ok": True,
             "kind": "text",
+            "text": text,
             "html": f"<pre class='text-preview'>{html.escape(text)}</pre>",
         }
 
@@ -120,11 +188,11 @@ class ReviewHandler(BaseHTTPRequestHandler):
             super().log_message(format, *args)
 
     def _send_json(self, payload: object, status: int = HTTPStatus.OK) -> None:
-        body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+        safe_payload = sanitize_json_payload(payload)
+        body = json.dumps(safe_payload, ensure_ascii=False).encode("utf-8")
         self.send_response(status)
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Content-Length", str(len(body)))
-        self.send_header("Access-Control-Allow-Origin", "*")
         self.end_headers()
         self.wfile.write(body)
 
@@ -168,9 +236,7 @@ class ReviewHandler(BaseHTTPRequestHandler):
 
     def do_OPTIONS(self) -> None:
         self.send_response(HTTPStatus.NO_CONTENT)
-        self.send_header("Access-Control-Allow-Origin", "*")
-        self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
-        self.send_header("Access-Control-Allow-Headers", "Content-Type")
+        self.send_header("Allow", "GET, POST, OPTIONS")
         self.end_headers()
 
     def do_GET(self) -> None:

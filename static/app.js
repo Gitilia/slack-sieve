@@ -98,7 +98,9 @@ function escapeHtml(text) {
   return String(text || "")
     .replaceAll("&", "&amp;")
     .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;");
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
 }
 
 function highlightHtml(text, query) {
@@ -157,16 +159,25 @@ function looksLikeHtml(text) {
   );
 }
 
-function extractPreviewHtml(text) {
+function extractPreviewText(text) {
   try {
     const doc = new DOMParser().parseFromString(text, "text/html");
+    doc.querySelectorAll("script, style").forEach((el) => el.remove());
     const quip = doc.querySelector(".quip-canvas-content");
-    if (quip) return quip.outerHTML;
-    if (doc.body?.innerHTML?.trim()) return doc.body.innerHTML;
+    const extracted = (quip ? quip.textContent : doc.body?.textContent) || "";
+    if (extracted.trim()) return extracted.trim();
   } catch {
     /* fall through */
   }
   return text;
+}
+
+function renderSafeTextPreview(container, text) {
+  container.textContent = "";
+  const pre = document.createElement("pre");
+  pre.className = "text-preview";
+  pre.textContent = String(text ?? "");
+  container.appendChild(pre);
 }
 
 function fileDownloadUrl(file) {
@@ -259,19 +270,21 @@ async function fetchServerPreview({ fileId, rel }) {
     : `rel=${encodeURIComponent(rel)}`;
   const data = await api(`/api/file-preview?${q}`);
   if (!data.ok) throw new Error(data.error || "Preview failed");
-  return data.html || "";
+  return data;
 }
 
 async function renderDocPreview(url, name, fileId) {
   const modal = ensurePreviewModal();
+  const scrollEl = modal.querySelector(".preview-doc-scroll");
   setPreviewMode(modal, "loading");
   modal.querySelector(".preview-error").textContent = "";
-  modal.querySelector(".preview-doc-scroll").innerHTML = "";
+  scrollEl.textContent = "";
 
   if (fileId) {
     try {
-      const serverHtml = await fetchServerPreview({ fileId });
-      modal.querySelector(".preview-doc-scroll").innerHTML = serverHtml;
+      const data = await fetchServerPreview({ fileId });
+      const text = typeof data.text === "string" ? data.text : data.html || "";
+      renderSafeTextPreview(scrollEl, looksLikeHtml(text) ? extractPreviewText(text) : text);
       return;
     } catch {
       url = `/api/file-download?file_id=${encodeURIComponent(fileId)}`;
@@ -281,8 +294,9 @@ async function renderDocPreview(url, name, fileId) {
   const rel = previewRelFromUploadUrl(url);
   if (rel) {
     try {
-      const serverHtml = await fetchServerPreview({ rel });
-      modal.querySelector(".preview-doc-scroll").innerHTML = serverHtml;
+      const data = await fetchServerPreview({ rel });
+      const text = typeof data.text === "string" ? data.text : data.html || "";
+      renderSafeTextPreview(scrollEl, looksLikeHtml(text) ? extractPreviewText(text) : text);
       return;
     } catch {
       /* fall through to direct file fetch */
@@ -295,22 +309,22 @@ async function renderDocPreview(url, name, fileId) {
   const bytes = new Uint8Array(buf);
 
   if (isZipBuffer(bytes)) {
-    if (typeof mammoth !== "undefined") {
-      const result = await mammoth.convertToHtml({ arrayBuffer: buf });
-      const docHtml = result.value || "<p><em>Empty document</em></p>";
-      const warnings =
-        result.messages?.length
-          ? `<p class="preview-warn">${escapeHtml(
-              result.messages.map((m) => m.message).join("; ")
-            )}</p>`
-          : "";
-      modal.querySelector(".preview-doc-scroll").innerHTML =
-        `<div class="docx-preview">${docHtml}</div>${warnings}`;
+    if (typeof mammoth !== "undefined" && typeof mammoth.extractRawText === "function") {
+      const result = await mammoth.extractRawText({ arrayBuffer: buf });
+      const docText = result.value || "Empty document";
+      renderSafeTextPreview(scrollEl, docText);
+      if (result.messages?.length) {
+        const warn = document.createElement("p");
+        warn.className = "preview-warn";
+        warn.textContent = result.messages.map((m) => m.message).join("; ");
+        scrollEl.appendChild(warn);
+      }
       return;
     }
     if (rel) {
-      const serverHtml = await fetchServerPreview({ rel });
-      modal.querySelector(".preview-doc-scroll").innerHTML = serverHtml;
+      const data = await fetchServerPreview({ rel });
+      const text = typeof data.text === "string" ? data.text : data.html || "";
+      renderSafeTextPreview(scrollEl, text);
       return;
     }
     throw new Error("DOCX preview unavailable.");
@@ -318,15 +332,13 @@ async function renderDocPreview(url, name, fileId) {
 
   const text = new TextDecoder("utf-8", { fatal: false }).decode(buf);
   if (looksLikeHtml(text)) {
-    modal.querySelector(".preview-doc-scroll").innerHTML = extractPreviewHtml(text);
+    renderSafeTextPreview(scrollEl, extractPreviewText(text));
     return;
   }
 
   const trimmed = text.trim();
   if (trimmed && /^[\x09\x0a\x0d\x20-\x7e\u00a0-\ufffd]*$/.test(trimmed.slice(0, 2000))) {
-    modal.querySelector(".preview-doc-scroll").innerHTML = `<pre class="text-preview">${escapeHtml(
-      text
-    )}</pre>`;
+    renderSafeTextPreview(scrollEl, text);
     return;
   }
 
@@ -365,7 +377,7 @@ function closePreview() {
   if (!modal) return;
   modal.classList.add("hidden");
   modal.querySelector(".preview-image").src = "";
-  modal.querySelector(".preview-doc-scroll").innerHTML = "";
+  modal.querySelector(".preview-doc-scroll").textContent = "";
   document.body.classList.remove("preview-open");
 }
 
