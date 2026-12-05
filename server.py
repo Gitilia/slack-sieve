@@ -11,7 +11,7 @@ import os
 import sys
 import xml.etree.ElementTree as ET
 import zipfile
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -51,7 +51,7 @@ def load_manifest(path: Path, export_path: str) -> dict:
 
 
 def save_manifest(path: Path, data: dict) -> None:
-    data["updated_at"] = datetime.now(tz=timezone.utc).isoformat()
+    data["updated_at"] = datetime.now(tz=UTC).isoformat()
     path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
