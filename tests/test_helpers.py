@@ -70,7 +70,9 @@ def test_file_preview_payload_bytes_text_and_html():
     html = server.file_preview_payload_bytes(
         b"<html><body><h1>Title</h1></body></html>", "page.html"
     )
-    assert html["ok"] and html["kind"] == "html"
+    assert html["ok"] and html["kind"] == "text"
+    assert "&lt;h1&gt;Title&lt;/h1&gt;" in html["html"]
+    assert "<h1>" not in html["html"]
 
     bad = server.file_preview_payload_bytes(b"\x00\x01\xff", "binary.dat")
     assert not bad["ok"]

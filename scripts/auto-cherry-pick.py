@@ -7,7 +7,7 @@ import json
 import re
 import sys
 from collections import defaultdict
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -366,7 +366,7 @@ def main() -> int:
 
     if reset_only:
         if not dry_run:
-            manifest["updated_at"] = datetime.now(tz=timezone.utc).isoformat()
+            manifest["updated_at"] = datetime.now(tz=UTC).isoformat()
             MANIFEST_PATH.write_text(
                 json.dumps(manifest, indent=2, ensure_ascii=False) + "\n",
                 encoding="utf-8",
@@ -416,7 +416,7 @@ def main() -> int:
         print("(dry-run — manifest not written)")
         return 0
 
-    manifest["updated_at"] = datetime.now(tz=timezone.utc).isoformat()
+    manifest["updated_at"] = datetime.now(tz=UTC).isoformat()
     note = manifest.get("global_notes") or ""
     stamp = "auto-cherry-pick v3 — data/files only, no conversation"
     if stamp not in note:
